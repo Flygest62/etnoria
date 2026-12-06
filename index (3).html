@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Этнория — Кофейня в стиле этно-лофт, кинозал и PS5 | Зубутли-Миатли</title>
+  <meta name="description" content="Авторская кофейня «Этнория» в с. Зубутли-Миатли (ул. Советская 3). Завтраки без глютена, десерты, кофе, большой экран для кино и PS5 в 5 минутах от Сулакского каньона." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Шрифты: благородная антиква для заголовков и современный гротеск для текста -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ethno: {
+              dark: '#120d0a',
+              base: '#19120e',
+              card: '#221812',
+              cardHover: '#2b1f17',
+              gold: '#d49a52',
+              goldLight: '#ecc389',
+              goldDark: '#9e6b2b',
+              cream: '#f5ebe0',
+              muted: '#b5a496',
+              border: '#38281e'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif'],
+          },
+          boxShadow: {
+            'warm': '0 10px 35px -10px rgba(212, 154, 82, 0.18)',
+            'card': '0 12px 30px rgba(0, 0, 0, 0.45)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #120d0a;
+      color: #f5ebe0;
+      font-family: 'Montserrat', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Текстура тёплого дерева и мягкого освещения */
+    .wood-texture {
+      background-color: #19120e;
+      background-image: 
+        radial-gradient(circle at 20% 15%, rgba(212, 154, 82, 0.09) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(158, 107, 43, 0.08) 0%, transparent 50%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.01) 0px, rgba(255,255,255,0.01) 1px, transparent 1px, transparent 14px);
+    }
+
+    /* Этнический геометрический паттерн для разделителей */
+    .ethno-divider {
+      height: 18px;
+      width: 100%;
+      background-image: url("data:image/svg+xml,%3Csvg width='48' height='18' viewBox='0 0 48 18' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M24 2L31 9L24 16L17 9L24 2Z' stroke='%23d49a52' stroke-opacity='0.45' stroke-width='1.2'/%3E%3Ccircle cx='24' cy='9' r='2' fill='%23d49a52' fill-opacity='0.6'/%3E%3Cpath d='M0 9H13M35 9H48' stroke='%23d49a52' stroke-opacity='0.3' stroke-width='1'/%3E%3C/svg%3E");
+      background-repeat: repeat-x;
+      background-position: center;
+    }
+
+    /* Рамка карточки с этническими уголками */
+    .ethno-card {
+      position: relative;
+      background: linear-gradient(145deg, #241913 0%, #1b130e 100%);
+      border: 1px solid rgba(212, 154, 82, 0.22);
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .ethno-card:hover {
+      border-color: rgba(212, 154, 82, 0.55);
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px -8px rgba(0, 0, 0, 0.6), 0 0 20px rgba(212, 154, 82, 0.12);
+    }
+
+    /* Свечение экрана проектора на первом экране */
+    @keyframes screenGlow {
+      0%, 100% { opacity: 0.72; transform: scale(1); }
+      50% { opacity: 0.92; transform: scale(1.02); }
+    }
+    .projector-glow {
+      animation: screenGlow 6s ease-in-out infinite;
+    }
+
+    /* Кастомный скроллбар */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #120d0a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3d2b20;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d49a52;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-ethno-gold selection:text-ethno-dark">
+
+  <!-- ==================== ШАПКА САЙТА (HEADER) ==================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-ethno-dark/90 backdrop-blur-md border-b border-ethno-border/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Логотип с этно-знаком -->
+        <a href="#top" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ethno-gold/25 to-ethno-goldDark/10 border border-ethno-gold/50 flex items-center justify-center group-hover:border-ethno-gold transition">
+            <!-- Этно-орнамент ромб + кофейное зерно -->
+            <svg class="w-6 h-6 text-ethno-gold" viewBox="0 0 32 32" fill="none">
+              <path d="M16 2L29 16L16 30L3 16L16 2Z" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M16 7L24 16L16 25L8 16L16 7Z" stroke="currentColor" stroke-width="1" stroke-opacity="0.6"/>
+              <circle cx="16" cy="16" r="3" fill="currentColor"/>
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif text-2xl sm:text-3xl font-bold tracking-wider text-ethno-cream block leading-none">ЭТНОРИЯ</span>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-ethno-gold block mt-0.5">кофейня • кино • PS5</span>
+          </div>
+        </a>
+
+        <!-- Десктопная навигация -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-ethno-cream/85">
+          <a href="#about" class="hover:text-ethno-gold transition">О кофейне</a>
+          <a href="#menu" class="hover:text-ethno-gold transition">Меню</a>
+          <a href="#lounge" class="hover:text-ethno-gold transition">Кино и PS5</a>
+          <a href="#delivery-info" class="hover:text-ethno-gold transition">Доставка</a>
+          <a href="#contacts" class="hover:text-ethno-gold transition">Контакты</a>
+        </nav>
+
+        <!-- Правый блок: телефон, время работы и кнопки -->
+        <div class="flex items-center gap-3 sm:gap-4">
+          <div class="hidden xl:flex flex-col text-right mr-1">
+            <a href="tel:+79285812706" class="text-sm font-semibold text-ethno-cream hover:text-ethno-gold transition">
+              +7 (928) 581-27-06
+            </a>
+            <span class="text-[11px] text-ethno-muted">Ежедневно 09:00 – 23:00</span>
+          </div>
+
+          <!-- Кнопка Корзины -->
+          <button onclick="toggleCart(true)" aria-label="Открыть корзину" class="relative p-2.5 rounded-xl bg-ethno-card border border-ethno-gold/35 hover:border-ethno-gold text-ethno-cream transition flex items-center gap-2">
+            <svg class="w-5 h-5 text-ethno-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <span class="hidden sm:inline text-xs font-semibold" id="header-cart-total">0 ₽</span>
+            <span id="header-cart-badge" class="hidden absolute -top-2 -right-2 w-5 h-5 rounded-full bg-ethno-gold text-ethno-dark text-[11px] font-bold flex items-center justify-center shadow">0</span>
+          </button>
+
+          <!-- Кнопка Бронирования (десктоп) -->
+          <a href="#lounge" class="hidden md:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-ethno-gold to-ethno-goldDark text-ethno-dark font-semibold text-xs uppercase tracking-wider hover:brightness-110 transition shadow-warm">
+            <span>Забронировать</span>
+          </a>
+
+          <!-- Кнопка мобильного меню -->
+          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Меню" class="lg:hidden p-2.5 rounded-xl bg-ethno-card border border-ethno-border text-ethno-cream hover:border-ethno-gold">
+            <svg id="burger-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Выпадающее мобильное меню -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-ethno-base border-b border-ethno-border px-4 pt-3 pb-6 space-y-3">
+      <div class="flex flex-col space-y-2.5 text-base font-medium">
+        <a href="#about" onclick="toggleMobileMenu()" class="py-2 px-3 rounded-lg hover:bg-ethno-card text-ethno-cream">О кофейне</a>
+        <a href="#menu" onclick="toggleMobileMenu()" class="py-2 px-3 rounded-lg hover:bg-ethno-card text-ethno-cream">Меню и завтраки</a>
+        <a href="#lounge" onclick="toggleMobileMenu()" class="py-2 px-3 rounded-lg hover:bg-ethno-card text-ethno-cream">Кинозал и PS5</a>
+        <a href="#delivery-info" onclick="toggleMobileMenu()" class="py-2 px-3 rounded-lg hover:bg-ethno-card text-ethno-cream">Условия доставки</a>
+        <a href="#contacts" onclick="toggleMobileMenu()" class="py-2 px-3 rounded-lg hover:bg-ethno-card text-ethno-cream">Контакты и адрес</a>
+      </div>
+      <div class="pt-3 border-t border-ethno-border flex flex-col gap-3">
+        <div class="flex items-center justify-between text-xs text-ethno-muted px-2">
+          <span>с. Зубутли-Миатли, ул. Советская 3</span>
+          <span>09:00 – 23:00</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <a href="tel:+79285812706" class="py-2.5 px-3 rounded-xl border border-ethno-gold/40 text-center text-xs font-semibold text-ethno-gold">
+            Позвонить
+          </a>
+          <a href="#lounge" onclick="toggleMobileMenu()" class="py-2.5 px-3 rounded-xl bg-ethno-gold text-ethno-dark text-center text-xs font-bold">
+            Забронировать зал
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== ПЕРВЫЙ ЭКРАН (HERO) ==================== -->
+  <section id="top" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden wood-texture">
+    
+    <!-- Атмосферная SVG-иллюстрация интерьера в духе загруженного фото (деревянные балки, потолочные драпировки, экран проектора и мягкий тёплый свет) -->
+    <div class="absolute inset-0 pointer-events-none select-none overflow-hidden">
+      <!-- Тёплое световое пятно от экрана проектора -->
+      <div class="projector-glow absolute top-1/4 right-[8%] w-[320px] sm:w-[540px] h-[220px] sm:h-[340px] rounded-2xl bg-gradient-to-tr from-amber-500/20 via-orange-300/15 to-amber-100/20 blur-3xl"></div>
+      
+      <!-- Декоративная архитектурная сцена интерьера -->
+      <svg class="absolute inset-0 w-full h-full object-cover opacity-35" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+        <!-- Потолочные ткани-драпировки как на фото -->
+        <path d="M-50 0 Q 320 130 720 40 T 1490 90 L 1490 0 L -50 0 Z" fill="#2b1e16" fill-opacity="0.7"/>
+        <path d="M120 0 Q 480 160 890 60 T 1460 140" stroke="#d49a52" stroke-opacity="0.22" stroke-width="2"/>
+        <path d="M-20 40 Q 410 190 830 85 T 1480 175" stroke="#f5ebe0" stroke-opacity="0.12" stroke-width="1.5"/>
+        
+        <!-- Вертикальные деревянные рейки / стены лофта -->
+        <rect x="80" y="0" width="18" height="900" fill="#0d0907" fill-opacity="0.55"/>
+        <rect x="1340" y="0" width="24" height="900" fill="#0d0907" fill-opacity="0.6"/>
+        
+        <!-- Экран проектора справа -->
+        <g transform="translate(820, 190)">
+          <!-- Корпус проекционного экрана -->
+          <rect x="-12" y="-14" width="484" height="16" rx="4" fill="#3a2a20" stroke="#d49a52" stroke-opacity="0.35"/>
+          <!-- Полотно экрана -->
+          <rect x="0" y="2" width="460" height="275" rx="4" fill="#241b16" stroke="#d49a52" stroke-opacity="0.4" stroke-width="1.5"/>
+          <!-- Сетка постеров фильмов / интерфейса кинотеатра на экране -->
+          <g opacity="0.55">
+            <rect x="24" y="24" width="92" height="52" rx="6" fill="#d49a52" fill-opacity="0.28"/>
+            <rect x="130" y="24" width="92" height="52" rx="6" fill="#9e6b2b" fill-opacity="0.35"/>
+            <rect x="236" y="24" width="92" height="52" rx="6" fill="#ecc389" fill-opacity="0.22"/>
+            <rect x="342" y="24" width="92" height="52" rx="6" fill="#d49a52" fill-opacity="0.3"/>
+
+            <rect x="24" y="92" width="92" height="52" rx="6" fill="#9e6b2b" fill-opacity="0.3"/>
+            <rect x="130" y="92" width="92" height="52" rx="6" fill="#d49a52" fill-opacity="0.4"/>
+            <rect x="236" y="92" width="92" height="52" rx="6" fill="#9e6b2b" fill-opacity="0.28"/>
+            <rect x="342" y="92" width="92" height="52" rx="6" fill="#ecc389" fill-opacity="0.25"/>
+
+            <rect x="24" y="160" width="92" height="52" rx="6" fill="#ecc389" fill-opacity="0.22"/>
+            <rect x="130" y="160" width="92" height="52" rx="6" fill="#9e6b2b" fill-opacity="0.32"/>
+            <rect x="236" y="160" width="92" height="52" rx="6" fill="#d49a52" fill-opacity="0.35"/>
+            <rect x="342" y="160" width="92" height="52" rx="6" fill="#9e6b2b" fill-opacity="0.26"/>
+          </g>
+          <!-- Иконка Play по центру экрана -->
+          <circle cx="230" cy="138" r="28" fill="#120d0a" fill-opacity="0.65" stroke="#d49a52" stroke-width="1.5"/>
+          <path d="M224 126L242 138L224 150V126Z" fill="#d49a52"/>
+        </g>
+
+        <!-- Этнический ковровый орнамент на фоне -->
+        <g transform="translate(130, 560)" opacity="0.22" stroke="#d49a52" stroke-width="1.5">
+          <path d="M60 0L120 60L60 120L0 60L60 0Z"/>
+          <path d="M60 20L100 60L60 100L20 60L60 20Z"/>
+          <circle cx="60" cy="60" r="10"/>
+        </g>
+      </svg>
+
+      <!-- Затемняющий градиент для идеальной читаемости текста -->
+      <div class="absolute inset-0 bg-gradient-to-r from-ethno-dark via-ethno-dark/85 to-ethno-dark/50"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-ethno-dark via-transparent to-ethno-dark/60"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="max-w-2xl">
+        <!-- Бейдж локации -->
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ethno-card/90 border border-ethno-gold/40 text-ethno-goldLight text-xs font-medium mb-6 backdrop-blur-sm">
+          <span class="w-2 h-2 rounded-full bg-ethno-gold animate-pulse"></span>
+          <span>с. Зубутли-Миатли • 5 минут от Сулакского каньона</span>
+        </div>
+
+        <!-- Главный заголовок -->
+        <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-ethno-cream leading-[1.05]">
+          ЭТНОРИЯ
+          <span class="block text-2xl sm:text-3xl lg:text-4xl font-normal italic text-ethno-gold mt-2">
+            этно-лофт кофейня, большой экран и PS5
+          </span>
+        </h1>
+
+        <!-- Чёткое УТП -->
+        <p class="mt-6 text-base sm:text-lg text-ethno-cream/85 leading-relaxed font-light">
+          Уютное пространство с кавказским колоритом и тёплым светом. Авторский кофе и лимонады, завтраки (в том числе <strong class="text-ethno-goldLight font-medium">без глютена</strong>), домашние десерты, просмотр фильмов на проекторе и турниры на PlayStation 5.
+        </p>
+
+        <!-- Кнопки целевого действия (CTA) -->
+        <div class="mt-8 flex flex-col sm:flex-row gap-4">
+          <a href="#menu" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-gradient-to-r from-ethno-gold to-ethno-goldDark text-ethno-dark font-bold text-sm uppercase tracking-wider hover:brightness-110 transition shadow-warm">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+            </svg>
+            <span>Выбрать меню и доставку</span>
+          </a>
+
+          <a href="#lounge" class="inline-flex items-center justify-center gap-2.5 px-7 py-4 rounded-2xl bg-ethno-card/90 border border-ethno-gold/50 text-ethno-cream font-semibold text-sm uppercase tracking-wider hover:bg-ethno-cardHover hover:border-ethno-gold transition">
+            <svg class="w-5 h-5 text-ethno-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+            </svg>
+            <span>Забронировать кино / PS5</span>
+          </a>
+        </div>
+
+        <!-- Краткие факты на первом экране -->
+        <div class="mt-12 pt-6 border-t border-ethno-border/80 grid grid-cols-3 gap-4 sm:gap-8">
+          <div>
+            <div class="font-serif text-2xl sm:text-3xl font-bold text-ethno-gold">09:00–23:00</div>
+            <div class="text-xs text-ethno-muted mt-0.5">Работаем без выходных</div>
+          </div>
+          <div>
+            <div class="font-serif text-2xl sm:text-3xl font-bold text-ethno-gold">30–45 мин</div>
+            <div class="text-xs text-ethno-muted mt-0.5">Доставка по Зубутли-Миатли</div>
+          </div>
+          <div>
+            <div class="font-serif text-2xl sm:text-3xl font-bold text-ethno-gold">4K + PS5</div>
+            <div class="text-xs text-ethno-muted mt-0.5">Большой экран и игры</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Этнический разделитель -->
+  <div class="ethno-divider my-2"></div>
+
+  <!-- ==================== О КОФЕЙНЕ (БЕЗ ШТАМПОВ, АКЦЕНТ НА УТП) ==================== -->
+  <section id="about" class="py-20 bg-ethno-base relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs uppercase tracking-[0.25em] text-ethno-gold font-semibold">Философия места</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ethno-cream mt-2">Больше, чем просто кофейня</h2>
+        <p class="text-sm sm:text-base text-ethno-muted mt-4 leading-relaxed">
+          Мы объединили эстетику дагестанского этно-лофта, заботу о здоровом питании и формат закрытого досуга для друзей и семей.
+        </p>
+      </div>
+
+      <!-- 3 карточки ключевых преимуществ -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+        
+        <!-- Карточка 1 -->
+        <div class="ethno-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-ethno-gold/15 border border-ethno-gold/40 flex items-center justify-center text-ethno-gold mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-ethno-cream mb-3">Этно-лофт у Сулакского каньона</h3>
+            <p class="text-sm text-ethno-muted leading-relaxed">
+              Тёплое дерево, мягкий приглушённый свет, натуральные ткани и этнические мотивы. Удобная точка в с. Зубутли-Миатли, чтобы отдохнуть после прогулки по каньону или провести вечер с близкими.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ethno-border/60 text-xs text-ethno-gold font-medium">
+            ул. Советская 3 • Уютная посадка
+          </div>
+        </div>
+
+        <!-- Карточка 2 -->
+        <div class="ethno-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-ethno-gold/15 border border-ethno-gold/40 flex items-center justify-center text-ethno-gold mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-ethno-cream mb-3">Специальное меню без глютена</h3>
+            <p class="text-sm text-ethno-muted leading-relaxed">
+              Готовим сытные завтраки и нежные десерты не только по классическим рецептам, но и без глютена — для тех, кто следит за питанием и самочувствием, не отказывая себе во вкусе.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ethno-border/60 text-xs text-ethno-gold font-medium">
+            Завтраки весь день • Натуральные пюре
+          </div>
+        </div>
+
+        <!-- Карточка 3 -->
+        <div class="ethno-card rounded-3xl p-7 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-2xl bg-ethno-gold/15 border border-ethno-gold/40 flex items-center justify-center text-ethno-gold mb-6">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <h3 class="font-serif text-2xl font-bold text-ethno-cream mb-3">Большой экран, кино и PS5</h3>
+            <p class="text-sm text-ethno-muted leading-relaxed">
+              Смотрите любимые фильмы, спортивные трансляции или устраивайте дружеские матчи на PlayStation 5 на большом проекционном экране с объёмным звуком.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-ethno-border/60 text-xs text-ethno-gold font-medium">
+            Общий зал и приватная VIP-бронь
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="ethno-divider"></div>
+
+  <!-- ==================== ИНТЕРАКТИВНОЕ МЕНЮ И КОРЗИНА ==================== -->
+  <section id="menu" class="py-20 wood-texture relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+        <div>
+          <span class="text-xs uppercase tracking-[0.25em] text-ethno-gold font-semibold">Вкус Этнории</span>
+          <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ethno-cream mt-2">Меню кофейни</h2>
+          <p class="text-sm text-ethno-muted mt-2">Добавляйте блюда в корзину для доставки по селу или предзаказа к вашему приходу.</p>
+        </div>
+
+        <!-- Вкладки-фильтры категорий -->
+        <div class="flex flex-wrap gap-2" id="menu-filters">
+          <button onclick="filterMenu('all')" data-cat="all" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-ethno-gold text-ethno-dark">
+            Все позиции
+          </button>
+          <button onclick="filterMenu('breakfast')" data-cat="breakfast" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-ethno-card border border-ethno-border text-ethno-cream hover:border-ethno-gold">
+            Завтраки
+          </button>
+          <button onclick="filterMenu('gluten-free')" data-cat="gluten-free" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-ethno-card border border-ethno-border text-ethno-cream hover:border-ethno-gold">
+            Без глютена
+          </button>
+          <button onclick="filterMenu('desserts')" data-cat="desserts" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-ethno-card border border-ethno-border text-ethno-cream hover:border-ethno-gold">
+            Десерты
+          </button>
+          <button onclick="filterMenu('drinks')" data-cat="drinks" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition bg-ethno-card border border-ethno-border text-ethno-cream hover:border-ethno-gold">
+            Кофе и лимонады
+          </button>
+        </div>
+      </div>
+
+      <!-- Сетка блюд (генерируется через JS) -->
+      <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Карточки рендерятся скриптом -->
+      </div>
+
+      <!-- Плашка условий доставки -->
+      <div id="delivery-info" class="mt-14 rounded-3xl bg-gradient-to-r from-ethno-card via-[#261a13] to-ethno-card border border-ethno-gold/35 p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+        <div class="flex items-start gap-4">
+          <div class="w-12 h-12 rounded-2xl bg-ethno-gold/15 border border-ethno-gold/40 flex items-center justify-center text-ethno-gold shrink-0 mt-1">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-serif text-2xl font-bold text-ethno-cream">Доставка по селу Зубутли-Миатли</h3>
+            <p class="text-sm text-ethno-muted mt-1 leading-relaxed">
+              Привезём горячие завтраки, десерты и напитки за <span class="text-ethno-cream font-medium">30–45 минут</span>. 
+              При заказе от <span class="text-ethno-gold font-semibold">1 000 ₽ — доставка бесплатная</span> (до 1 000 ₽ стоимость доставки 150 ₽). Также доступен самовывоз по адресу ул. Советская 3.
+            </p>
+          </div>
+        </div>
+        <button onclick="toggleCart(true)" class="w-full lg:w-auto shrink-0 px-6 py-3.5 rounded-2xl bg-ethno-gold text-ethno-dark font-bold text-xs uppercase tracking-wider hover:brightness-110 transition">
+          Перейти в корзину (<span id="banner-cart-count">0</span>)
+        </button>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="ethno-divider"></div>
+
+  <!-- ==================== КИНОЗАЛ НА БОЛЬШОМ ЭКРАНЕ И PS5 ==================== -->
+  <section id="lounge" class="py-20 bg-ethno-base relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="text-xs uppercase tracking-[0.25em] text-ethno-gold font-semibold">Отдых и развлечения</span>
+        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ethno-cream mt-2">Кинозал и PlayStation 5</h2>
+        <p class="text-sm sm:text-base text-ethno-muted mt-3">
+          Прозрачные условия без скрытых доплат. Выбирайте общий лаундж-зал или бронируйте приватную зону для своей компании.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Левая колонка: Тарифы и каталог игр (7 колонок) -->
+        <div class="lg:col-span-7 space-y-6">
+          
+          <!-- Карточки тарифов -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+            <!-- Тариф 1 -->
+            <div class="ethno-card rounded-3xl p-6 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-3 py-1 rounded-full bg-ethno-gold/15 text-ethno-gold text-xs font-semibold">Общий зал</span>
+                  <span class="font-serif text-2xl font-bold text-ethno-cream">Бесплатно</span>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-ethno-cream mb-2">Вечерние кинопоказы</h3>
+                <p class="text-xs sm:text-sm text-ethno-muted leading-relaxed">
+                  Просмотр фильмов и спортивных трансляций на большом экране проектора при любом заказе по меню кофейни.
+                </p>
+              </div>
+              <div class="mt-5 pt-3 border-t border-ethno-border/60 text-xs text-ethno-cream/80">
+                Расписание фильмов уточняйте в WhatsApp
+              </div>
+            </div>
+
+            <!-- Тариф 2 -->
+            <div class="ethno-card rounded-3xl p-6 border-ethno-gold/50 flex flex-col justify-between relative overflow-hidden">
+              <div class="absolute top-0 right-0 bg-ethno-gold text-ethno-dark text-[10px] font-bold uppercase px-3 py-1 rounded-bl-xl">
+                Популярно
+              </div>
+              <div>
+                <div class="flex items-center justify-between mb-3">
+                  <span class="px-3 py-1 rounded-full bg-ethno-gold/20 text-ethno-goldLight text-xs font-semibold">Приватная бронь</span>
+                  <span class="font-serif text-2xl font-bold text-ethno-gold">800 ₽/час</span>
+                </div>
+                <h3 class="font-serif text-xl font-bold text-ethno-cream mb-2">Кино + PS5 для компании</h3>
+                <p class="text-xs sm:text-sm text-ethno-muted leading-relaxed">
+                  Аренда зоны с 4K-проектором и PS5 (2 геймпада). Включайте любой фильм (Кинопоиск, YouTube) или играйте без посторонних. <span class="text-ethno-cream">Или бесплатно при депозите по меню от 2 500 ₽.</span>
+                </p>
+              </div>
+              <div class="mt-5 pt-3 border-t border-ethno-border/60 text-xs text-ethno-goldLight">
+                До 6 гостей • Кальянная/чайная подача
+              </div>
+            </div>
+          </div>
+
+          <!-- Каталог установленных игр на PS5 -->
+          <div class="ethno-card rounded-3xl p-6 sm:p-7">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-serif text-2xl font-bold text-ethno-cream">Установленные игры на PS5</h3>
+              <span class="text-xs text-ethno-muted">2 геймпада DualSense</span>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div class="p-3 rounded-xl bg-ethno-dark/70 border border-ethno-border flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-ethno-gold"></span>
+                <span class="text-xs sm:text-sm font-medium text-ethno-cream">EA Sports FC 25</span>
+              </div>
+              <div class="p-3 rounded-xl bg-ethno-dark/70 border border-ethno-border flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-ethno-gold"></span>
+                <span class="text-xs sm:text-sm font-medium text-ethno-cream">Mortal Kombat 1</span>
+              </div>
+              <div class="p-3 rounded-xl bg-ethno-dark/70 border border-ethno-border flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-ethno-gold"></span>
+                <span class="text-xs sm:text-sm font-medium text-ethno-cream">UFC 5</span>
+              </div>
+              <div class="p-3 rounded-xl bg-ethno-dark/70 border border-ethno-border flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-ethno-gold"></span>
+                <span class="text-xs sm:text-sm font-medium text-ethno-cream">Tekken 8</span>
+              </div>
+              <div class="p-3 rounded-xl bg-ethno-dark/70 border border-ethno-border flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-ethno-gold"></span>
+                <span class="text-xs sm:text-sm font-medium text-ethno-cream">It Takes Two</span>
+              </div>
+              <div class="p-3 rounded-xl bg-ethno-dark/70 border border-ethno-border flex items-center gap-2.5">
+                <span class="w-2 h-2 rounded-full bg-ethno-gold"></span>
+                <span class="text-xs sm:text-sm font-medium text-ethno-cream">GTA V / Гонки</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Правая колонка: Форма онлайн-бронирования (5 колонок) -->
+        <div class="lg:col-span-5 ethno-card rounded-3xl p-6 sm:p-8 border-ethno-gold/40">
+          <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ethno-cream">Забронировать время</h3>
+          <p class="text-xs sm:text-sm text-ethno-muted mt-1.5 mb-6">
+            Заявка сразу сформируется для подтверждения администратором в WhatsApp.
+          </p>
+
+          <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-medium text-ethno-cream/80 mb-1.5">Формат отдыха</label>
+              <select id="book-format" class="w-full px-4 py-3 rounded-xl bg-ethno-dark border border-ethno-border text-sm text-ethno-cream focus:outline-none focus:border-ethno-gold">
+                <option value="Кино + PS5 (Приватная бронь — 800 ₽/ч)">Кино + PS5 (Приватная бронь — 800 ₽/ч)</option>
+                <option value="Кино + PS5 (Депозит по меню от 2 500 ₽)">Кино + PS5 (Депозит по меню от 2 500 ₽)</option>
+                <option value="Столик в общем зале кофейни">Столик в общем зале кофейни</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-ethno-cream/80 mb-1.5">Дата</label>
+                <input type="date" id="book-date" required class="w-full px-3.5 py-3 rounded-xl bg-ethno-dark border border-ethno-border text-sm text-ethno-cream focus:outline-none focus:border-ethno-gold" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-ethno-cream/80 mb-1.5">Время</label>
+                <input type="time" id="book-time" value="19:00" required class="w-full px-3.5 py-3 rounded-xl bg-ethno-dark border border-ethno-border text-sm text-ethno-cream focus:outline-none focus:border-ethno-gold" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-medium text-ethno-cream/80 mb-1.5">Ваше имя</label>
+                <input type="text" id="book-name" placeholder="Магомед" required class="w-full px-3.5 py-3 rounded-xl bg-ethno-dark border border-ethno-border text-sm text-ethno-cream placeholder-ethno-muted/50 focus:outline-none focus:border-ethno-gold" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-ethno-cream/80 mb-1.5">Кол-во гостей</label>
+                <select id="book-guests" class="w-full px-3.5 py-3 rounded-xl bg-ethno-dark border border-ethno-border text-sm text-ethno-cream focus:outline-none focus:border-ethno-gold">
+                  <option value="2 гостя">2 гостя</option>
+                  <option value="3–4 гостя" selected>3–4 гостя</option>
+                  <option value="5–6 гостей">5–6 гостей</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-ethno-cream/80 mb-1.5">Телефон для связи</label>
+              <input type="tel" id="book-phone" placeholder="+7 (928) ___-__-__" required class="w-full px-4 py-3 rounded-xl bg-ethno-dark border border-ethno-border text-sm text-ethno-cream placeholder-ethno-muted/50 focus:outline-none focus:border-ethno-gold" />
+            </div>
+
+            <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-gradient-to-r from-ethno-gold to-ethno-goldDark text-ethno-dark font-bold text-xs uppercase tracking-wider hover:brightness-110 transition shadow-warm mt-2">
+              Отправить бронь в WhatsApp
+            </button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="ethno-divider"></div>
+
+  <!-- ==================== КОНТАКТЫ И КАРТА ПРОЕЗДА ==================== -->
+  <section id="contacts" class="py-20 wood-texture relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        
+        <!-- Информация о контактах -->
+        <div class="lg:col-span-5 flex flex-col justify-between space-y-6">
+          <div>
+            <span class="text-xs uppercase tracking-[0.25em] text-ethno-gold font-semibold">Ждём в гости</span>
+            <h2 class="font-serif text-4xl sm:text-5xl font-bold text-ethno-cream mt-2">Контакты и адрес</h2>
+            <p class="text-sm text-ethno-muted mt-3 leading-relaxed">
+              Находимся в центре села Зубутли-Миатли. Удобный подъезд и парковка для гостей и туристических групп.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <div class="p-4 rounded-2xl bg-ethno-card border border-ethno-border flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-ethno-gold/15 flex items-center justify-center text-ethno-gold shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs text-ethno-muted">Адрес кофейни</div>
+                <div class="text-sm sm:text-base font-semibold text-ethno-cream mt-0.5">с. Зубутли-Миатли, ул. Советская 3</div>
+                <div class="text-xs text-ethno-gold mt-1">Республика Дагестан (рядом с Сулакским каньоном)</div>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-ethno-card border border-ethno-border flex items-start gap-4">
+              <div class="w-10 h-10 rounded-xl bg-ethno-gold/15 flex items-center justify-center text-ethno-gold shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                </svg>
+              </div>
+              <div>
+                <div class="text-xs text-ethno-muted">Телефон и мессенджеры</div>
+                <a href="tel:+79285812706" class="text-base sm:text-lg font-bold text-ethno-cream hover:text-ethno-gold transition block mt-0.5">
+                  +7 (928) 581-27-06
+                </a>
+                <div class="text-xs text-ethno-muted mt-1">Почта: <a href="mailto:ethnoria@mail.ru" class="underline hover:text-ethno-gold">ethnoria@mail.ru</a></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Прямые кнопки мессенджеров -->
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <a href="https://wa.me/79285812706?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%20%D0%B1%D1%80%D0%BE%D0%BD%D0%B8%20%D0%B8%D0%BB%D0%B8%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D1%83%20%D0%B2%20%D0%BA%D0%BE%D1%84%D0%B5%D0%B9%D0%BD%D0%B5%20%C2%AB%D0%AD%D1%82%D0%BD%D0%BE%D1%80%D0%B8%D1%8F%C2%BB." target="_blank" rel="noopener" class="py-3.5 px-4 rounded-2xl bg-[#25D366]/15 border border-[#25D366]/45 text-[#4ade80] font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-[#25D366]/25 transition">
+              <span>Написать в WhatsApp</span>
+            </a>
+            <a href="https://t.me/+79285812706" target="_blank" rel="noopener" class="py-3.5 px-4 rounded-2xl bg-[#229ED9]/15 border border-[#229ED9]/45 text-[#38bdf8] font-semibold text-xs sm:text-sm flex items-center justify-center gap-2 hover:bg-[#229ED9]/25 transition">
+              <span>Написать в Telegram</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Интерактивная схема проезда в стиле тёмного этно-лофта + кнопка навигатора -->
+        <div class="lg:col-span-7 ethno-card rounded-3xl overflow-hidden min-h-[340px] flex flex-col justify-between relative p-6 sm:p-8">
+          <!-- Стилизованная карта-схема окрестностей Сулака и ул. Советской -->
+          <svg class="absolute inset-0 w-full h-full object-cover opacity-40 pointer-events-none" viewBox="0 0 800 500" fill="none">
+            <!-- Река Сулак -->
+            <path d="M-40 90 C 180 120, 260 280, 480 260 C 650 245, 730 350, 850 380" stroke="#2563eb" stroke-opacity="0.35" stroke-width="38" stroke-linecap="round"/>
+            <path d="M-40 90 C 180 120, 260 280, 480 260 C 650 245, 730 350, 850 380" stroke="#60a5fa" stroke-opacity="0.25" stroke-width="4" stroke-dasharray="12 12"/>
+            <!-- Дорожная сеть села -->
+            <path d="M100 480 L 380 220 L 740 120" stroke="#d49a52" stroke-opacity="0.4" stroke-width="6"/>
+            <path d="M220 40 L 420 310 L 620 470" stroke="#f5ebe0" stroke-opacity="0.15" stroke-width="4"/>
+            <!-- Координатная сетка -->
+            <circle cx="420" cy="235" r="95" stroke="#d49a52" stroke-opacity="0.2" stroke-dasharray="6 6"/>
+            <circle cx="420" cy="235" r="165" stroke="#d49a52" stroke-opacity="0.12"/>
+          </svg>
+
+          <div class="relative z-10 flex items-center justify-between">
+            <span class="px-3.5 py-1.5 rounded-full bg-ethno-dark/90 border border-ethno-gold/40 text-xs text-ethno-gold font-medium">
+              Точка на карте: Зубутли-Миатли
+            </span>
+            <span class="text-xs text-ethno-muted bg-ethno-dark/80 px-3 py-1 rounded-lg">43.0772° N, 46.8264° E</span>
+          </div>
+
+          <!-- Центральный пин кофейни -->
+          <div class="relative z-10 my-8 flex flex-col items-center text-center">
+            <div class="w-16 h-16 rounded-full bg-ethno-gold/20 border-2 border-ethno-gold flex items-center justify-center shadow-warm animate-bounce">
+              <div class="w-7 h-7 rounded-full bg-ethno-gold flex items-center justify-center text-ethno-dark font-bold text-xs">Э</div>
+            </div>
+            <div class="mt-3 px-5 py-3 rounded-2xl bg-ethno-dark/95 border border-ethno-gold/50 shadow-card">
+              <div class="font-serif text-xl font-bold text-ethno-cream">Кофейня «Этнория»</div>
+              <div class="text-xs text-ethno-gold mt-0.5">с. Зубутли-Миатли, ул. Советская 3</div>
+            </div>
+          </div>
+
+          <!-- Кнопки построения маршрута -->
+          <div class="relative z-10 flex flex-wrap gap-3 justify-center sm:justify-between items-center bg-ethno-dark/90 border border-ethno-border p-4 rounded-2xl">
+            <span class="text-xs text-ethno-muted">Построить маршрут в навигаторе:</span>
+            <div class="flex gap-2.5">
+              <a href="https://yandex.ru/maps/?text=Зубутли-Миатли%20Советская%203%20Этнория" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-ethno-gold text-ethno-dark font-bold text-xs hover:brightness-110 transition">
+                Яндекс Карты
+              </a>
+              <a href="https://2gis.ru/search/Зубутли-Миатли%20Советская%203" target="_blank" rel="noopener" class="px-4 py-2 rounded-xl bg-ethno-card border border-ethno-border text-ethno-cream font-semibold text-xs hover:border-ethno-gold transition">
+                2ГИС
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ЧИСТЫЙ АВТОРСКИЙ ФУТЕР ==================== -->
+  <footer class="bg-ethno-dark border-t border-ethno-border py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-ethno-muted">
+      <div class="flex items-center gap-3">
+        <span class="font-serif text-xl font-bold text-ethno-cream tracking-wider">ЭТНОРИЯ</span>
+        <span>•</span>
+        <span>с. Зубутли-Миатли, ул. Советская 3</span>
+      </div>
+      <div>
+        © 2026 Кофейня «Этнория». Все права защищены.
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== ВЫДВИЖНАЯ КОРЗИНА И ОФОРМЛЕНИЕ ДОСТАВКИ ==================== -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+    <!-- Затемнение фона -->
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-black/75 backdrop-blur-sm transition-opacity"></div>
+    
+    <!-- Панель корзины справа -->
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-ethno-base border-l border-ethno-gold/30 shadow-2xl flex flex-col">
+      
+      <!-- Шапка корзины -->
+      <div class="p-5 border-b border-ethno-border flex items-center justify-between bg-ethno-dark">
+        <div>
+          <h3 class="font-serif text-2xl font-bold text-ethno-cream">Ваш заказ</h3>
+          <p class="text-xs text-ethno-muted">Доставка по с. Зубутли-Миатли или самовывоз</p>
+        </div>
+        <button onclick="toggleCart(false)" class="p-2 rounded-xl bg-ethno-card text-ethno-muted hover:text-ethno-cream">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Содержимое корзины (скролл) -->
+      <div class="flex-1 overflow-y-auto p-5 space-y-5">
+        
+        <!-- Список добавленных блюд -->
+        <div id="cart-items-list" class="space-y-3">
+          <!-- Рендерится через JS -->
+        </div>
+
+        <!-- Форма оформления заказа (показывается, когда корзина не пуста) -->
+        <div id="checkout-form-wrapper" class="hidden pt-4 border-t border-ethno-border space-y-3.5">
+          <h4 class="font-serif text-xl font-bold text-ethno-cream">Детали получения</h4>
+          
+          <!-- Переключатель Доставка / Самовывоз -->
+          <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-ethno-dark border border-ethno-border">
+            <button type="button" id="mode-delivery" onclick="setOrderMode('delivery')" class="py-2 rounded-lg text-xs font-bold bg-ethno-gold text-ethno-dark transition">
+              Доставка по селу
+            </button>
+            <button type="button" id="mode-pickup" onclick="setOrderMode('pickup')" class="py-2 rounded-lg text-xs font-semibold text-ethno-muted hover:text-ethno-cream transition">
+              Самовывоз
+            </button>
+          </div>
+
+          <div>
+            <input type="text" id="order-name" placeholder="Ваше имя *" class="w-full px-3.5 py-2.5 rounded-xl bg-ethno-dark border border-ethno-border text-sm text-ethno-cream placeholder-ethno-muted/50 focus:outline-none focus:border-ethno-gold" />
+          </div>
+          <div>
+            <input type="tel" id="order-phone" placeholder="Телефон * (+7 928 ...)" class="w-full px-3.5 py-2.5 rounded-xl bg-ethno-dark border border-ethno-border text-sm text-ethno-cream placeholder-ethno-muted/50 focus:outline-none focus:border-ethno-gold" />
+          </div>
+          <div id="address-field-wrap">
+            <input type="text" id="order-address" placeholder="Улица и номер дома в с. Зубутли-Миатли *" class="w-full px-3.5 py-2.5 rounded-xl bg-ethno-dark border border-ethno-border text-sm text-ethno-cream placeholder-ethno-muted/50 focus:outline-none focus:border-ethno-gold" />
+          </div>
+          <div>
+            <input type="text" id="order-comment" placeholder="Комментарий (напр. без сахара, ко времени)" class="w-full px-3.5 py-2.5 rounded-xl bg-ethno-dark border border-ethno-border text-sm text-ethno-cream placeholder-ethno-muted/50 focus:outline-none focus:border-ethno-gold" />
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Подвал корзины с расчётом суммы -->
+      <div id="cart-footer" class="hidden p-5 border-t border-ethno-border bg-ethno-dark space-y-3">
+        <div class="space-y-1.5 text-xs">
+          <div class="flex justify-between text-ethno-muted">
+            <span>Сумма блюд:</span>
+            <span id="cart-subtotal">0 ₽</span>
+          </div>
+          <div class="flex justify-between text-ethno-muted" id="delivery-cost-row">
+            <span>Доставка (бесплатно от 1 000 ₽):</span>
+            <span id="cart-delivery-cost">150 ₽</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-ethno-cream pt-1.5 border-t border-ethno-border/60">
+            <span>Итого к оплате:</span>
+            <span id="cart-final-total" class="text-ethno-gold">0 ₽</span>
+          </div>
+        </div>
+
+        <button onclick="sendOrderToWhatsApp()" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-ethno-gold to-ethno-goldDark text-ethno-dark font-bold text-xs uppercase tracking-wider hover:brightness-110 transition shadow-warm">
+          Оформить заказ в WhatsApp
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Модальное уведомление (вместо alert) -->
+  <div id="toast-box" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-ethno-card border border-ethno-gold text-ethno-cream px-5 py-4 rounded-2xl shadow-2xl transition-all">
+    <div class="flex items-start gap-3">
+      <div class="w-6 h-6 rounded-full bg-ethno-gold/20 text-ethno-gold flex items-center justify-center shrink-0 mt-0.5">✓</div>
+      <div>
+        <div id="toast-title" class="font-bold text-sm text-ethno-gold">Готово</div>
+        <div id="toast-message" class="text-xs text-ethno-cream/90 mt-0.5 leading-relaxed"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== СКРИПТ МЕНЮ, КОРЗИНЫ И БРОНИРОВАНИЯ ==================== -->
+  <script>
+    // База позиций меню кофейни «Этнория»
+    const MENU_ITEMS = [
+      {
+        id: 'shakshuka',
+        name: 'Шакшука по-горски с брынзой',
+        category: 'breakfast',
+        tags: ['breakfast', 'gluten-free'],
+        badge: 'Хит • Без глютена',
+        weight: '320 г',
+        price: 420,
+        desc: 'Томлёные томаты с печёным перцем, два фермерских яйца, домашний рассольный сыр и свежая зелень.',
+        iconColor: '#d49a52'
+      },
+      {
+        id: 'gf-pancakes',
+        name: 'Сырники без глютена на рисовой муке',
+        category: 'breakfast',
+        tags: ['breakfast', 'gluten-free'],
+        badge: 'Без глютена',
+        weight: '240 г',
+        price: 390,
+        desc: 'Нежные творожные сырники без пшеничной муки с ягодным соусом и фермерской сметаной.',
+        iconColor: '#ecc389'
+      },
+      {
+        id: 'avocado-toast',
+        name: 'Брускетта с авокадо и яйцом пашот',
+        category: 'breakfast',
+        tags: ['breakfast'],
+        badge: 'Завтрак',
+        weight: '260 г',
+        price: 450,
+        desc: 'Хрустящий ремесленный хлеб, спелый авокадо, творожный сыр, яйцо пашот и тыквенные семечки.',
+        iconColor: '#9e6b2b'
+      },
+      {
+        id: 'medovik',
+        name: 'Домашний медовик с горным мёдом',
+        category: 'desserts',
+        tags: ['desserts'],
+        badge: 'Хит кофейни',
+        weight: '160 г',
+        price: 310,
+        desc: 'Тонкие медовые коржи с нежным сметанно-сливочным кремом и крошкой грецкого ореха.',
+        iconColor: '#d49a52'
+      },
+      {
+        id: 'gf-brownie',
+        name: 'Шоколадный брауни без глютена',
+        category: 'desserts',
+        tags: ['desserts', 'gluten-free'],
+        badge: 'Без глютена',
+        weight: '150 г',
+        price: 340,
+        desc: 'Насыщенный десерт на миндальной муке и тёмном бельгийском шоколаде с шариком пломбира.',
+        iconColor: '#8c5828'
+      },
+      {
+        id: 'san-sebastian',
+        name: 'Чизкейк Сан-Себастьян',
+        category: 'desserts',
+        tags: ['desserts', 'gluten-free'],
+        badge: 'Без глютена',
+        weight: '170 г',
+        price: 360,
+        desc: 'Нежный обожжённый сливочный чизкейк с карамельной корочкой и тёплым шоколадным соусом.',
+        iconColor: '#ecc389'
+      },
+      {
+        id: 'raf-ethno',
+        name: 'Авторский раф «Этнория» (урбеч и мёд)',
+        category: 'drinks',
+        tags: ['drinks', 'gluten-free'],
+        badge: 'Фирменный',
+        weight: '300 мл',
+        price: 320,
+        desc: 'Эспрессо на свежеобжаренной арабике, взбитые сливки, дагестанский урбеч и капля горного мёда.',
+        iconColor: '#d49a52'
+      },
+      {
+        id: 'lemonade-sea-buckthorn',
+        name: 'Лимонад Облепиха — Маракуйя',
+        category: 'drinks',
+        tags: ['drinks', 'gluten-free'],
+        badge: 'Натуральное пюре',
+        weight: '400 мл',
+        price: 290,
+        desc: 'Освежающий домашний лимонад на основе натурального пюре горной облепихи, маракуйи и мяты.',
+        iconColor: '#e08e3c'
+      },
+      {
+        id: 'cappuccino',
+        name: 'Капучино / Латте классический',
+        category: 'drinks',
+        tags: ['drinks', 'gluten-free'],
+        badge: 'Кофе',
+        weight: '300 мл',
+        price: 240,
+        desc: 'Сбалансированный эспрессо с бархатистой молочной пенкой. По желанию — на безлактозном или кокосовом молоке.',
+        iconColor: '#b58348'
+      }
+    ];
+
+    // Состояние корзины и способа получения
+    let cart = JSON.parse(localStorage.getItem('ethnoria_cart')) || {};
+    let orderMode = 'delivery'; // 'delivery' | 'pickup'
+    let currentFilter = 'all';
+
+    // Инициализация при загрузке
+    document.addEventListener('DOMContentLoaded', () => {
+      renderMenu('all');
+      updateCartUI();
+      
+      // Устанавливаем сегодняшнюю дату по умолчанию в форме бронирования
+      const dateInput = document.getElementById('book-date');
+      if (dateInput) {
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.value = today;
+        dateInput.min = today;
+      }
+    });
+
+    // Фильтрация меню
+    function filterMenu(category) {
+      currentFilter = category;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        if (btn.dataset.cat === category) {
+          btn.classList.remove('bg-ethno-card', 'border', 'border-ethno-border', 'text-ethno-cream');
+          btn.classList.add('bg-ethno-gold', 'text-ethno-dark');
+        } else {
+          btn.classList.add('bg-ethno-card', 'border', 'border-ethno-border', 'text-ethno-cream');
+          btn.classList.remove('bg-ethno-gold', 'text-ethno-dark');
+        }
+      });
+      renderMenu(category);
+    }
+
+    // Отрисовка карточек меню
+    function renderMenu(category) {
+      const grid = document.getElementById('menu-grid');
+      const filtered = category === 'all' 
+        ? MENU_ITEMS 
+        : MENU_ITEMS.filter(item => item.tags.includes(category));
+
+      grid.innerHTML = filtered.map(item => {
+        const qty = cart[item.id] || 0;
+        return `
+          <div class="ethno-card rounded-3xl p-6 flex flex-col justify-between">
+            <div>
+              <!-- Верхняя декоративная плашка с этно-иконкой блюда -->
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-ethno-gold/15 border border-ethno-gold/30 text-ethno-goldLight text-[11px] font-semibold">
+                  ${item.badge}
+                </span>
+                <span class="text-xs text-ethno-muted">${item.weight}</span>
+              </div>
+
+              <!-- Стилизованный этно-медальон блюда -->
+              <div class="w-full h-28 rounded-2xl bg-gradient-to-br from-ethno-dark to-[#251a13] border border-ethno-border/80 mb-4 flex items-center justify-center relative overflow-hidden">
+                <svg class="w-24 h-24 opacity-25 absolute -right-4 -bottom-4 text-ethno-gold" viewBox="0 0 64 64" fill="none">
+                  <path d="M32 4L60 32L32 60L4 32L32 4Z" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <div class="w-14 h-14 rounded-full flex items-center justify-center border border-ethno-gold/40 bg-ethno-gold/10">
+                  <svg class="w-7 h-7" style="color: ${item.iconColor}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                  </svg>
+                </div>
+              </div>
+
+              <h3 class="font-serif text-2xl font-bold text-ethno-cream leading-snug">${item.name}</h3>
+              <p class="text-xs sm:text-sm text-ethno-muted mt-2 leading-relaxed">${item.desc}</p>
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-ethno-border/70 flex items-center justify-between">
+              <div class="font-serif text-2xl font-bold text-ethno-gold">${item.price} ₽</div>
+              
+              ${qty === 0 ? `
+                <button onclick="changeQty('${item.id}', 1)" class="px-4 py-2.5 rounded-xl bg-ethno-gold/15 border border-ethno-gold/50 text-ethno-goldLight text-xs font-bold uppercase tracking-wider hover:bg-ethno-gold hover:text-ethno-dark transition">
+                  + В корзину
+                </button>
+              ` : `
+                <div class="flex items-center gap-2 bg-ethno-dark border border-ethno-gold/50 rounded-xl p-1">
+                  <button onclick="changeQty('${item.id}', -1)" class="w-8 h-8 rounded-lg bg-ethno-card text-ethno-cream hover:text-ethno-gold font-bold">−</button>
+                  <span class="w-6 text-center text-sm font-bold text-ethno-cream">${qty}</span>
+                  <button onclick="changeQty('${item.id}', 1)" class="w-8 h-8 rounded-lg bg-ethno-gold text-ethno-dark font-bold">+</button>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // Изменение количества товара
+    function changeQty(id, delta) {
+      const next = (cart[id] || 0) + delta;
+      if (next <= 0) {
+        delete cart[id];
+      } else {
+        cart[id] = next;
+      }
+      localStorage.setItem('ethnoria_cart', JSON.stringify(cart));
+      renderMenu(currentFilter);
+      updateCartUI();
+    }
+
+    // Переключение режима Доставка / Самовывоз
+    function setOrderMode(mode) {
+      orderMode = mode;
+      const btnDel = document.getElementById('mode-delivery');
+      const btnPick = document.getElementById('mode-pickup');
+      const addrWrap = document.getElementById('address-field-wrap');
+      const delRow = document.getElementById('delivery-cost-row');
+
+      if (mode === 'delivery') {
+        btnDel.className = 'py-2 rounded-lg text-xs font-bold bg-ethno-gold text-ethno-dark transition';
+        btnPick.className = 'py-2 rounded-lg text-xs font-semibold text-ethno-muted hover:text-ethno-cream transition';
+        addrWrap.classList.remove('hidden');
+        delRow.classList.remove('hidden');
+      } else {
+        btnPick.className = 'py-2 rounded-lg text-xs font-bold bg-ethno-gold text-ethno-dark transition';
+        btnDel.className = 'py-2 rounded-lg text-xs font-semibold text-ethno-muted hover:text-ethno-cream transition';
+        addrWrap.classList.add('hidden');
+        delRow.classList.add('hidden');
+      }
+      updateCartUI();
+    }
+
+    // Обновление интерфейса корзины
+    function updateCartUI() {
+      let totalCount = 0;
+      let subtotal = 0;
+      const listEl = document.getElementById('cart-items-list');
+      const formWrap = document.getElementById('checkout-form-wrapper');
+      const footerEl = document.getElementById('cart-footer');
+
+      const entries = Object.entries(cart);
+
+      if (entries.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-12 px-4">
+            <div class="w-14 h-14 rounded-full bg-ethno-card border border-ethno-border mx-auto flex items-center justify-center text-ethno-muted mb-3">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+              </svg>
+            </div>
+            <p class="font-serif text-xl text-ethno-cream">Корзина пока пуста</p>
+            <p class="text-xs text-ethno-muted mt-1">Выберите завтраки, десерты или напитки из меню кофейни.</p>
+          </div>
+        `;
+        formWrap.classList.add('hidden');
+        footerEl.classList.add('hidden');
+      } else {
+        listEl.innerHTML = entries.map(([id, qty]) => {
+          const item = MENU_ITEMS.find(m => m.id === id);
+          if (!item) return '';
+          totalCount += qty;
+          subtotal += item.price * qty;
+          return `
+            <div class="p-3.5 rounded-2xl bg-ethno-card border border-ethno-border flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-sm font-semibold text-ethno-cream truncate">${item.name}</div>
+                <div class="text-xs text-ethno-gold mt-0.5">${item.price} ₽ × ${qty} = ${item.price * qty} ₽</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="changeQty('${id}', -1)" class="w-7 h-7 rounded-lg bg-ethno-dark border border-ethno-border text-ethno-cream text-xs font-bold">−</button>
+                <span class="w-5 text-center text-xs font-bold">${qty}</span>
+                <button onclick="changeQty('${id}', 1)" class="w-7 h-7 rounded-lg bg-ethno-gold text-ethno-dark text-xs font-bold">+</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        formWrap.classList.remove('hidden');
+        footerEl.classList.remove('hidden');
+      }
+
+      // Расчёт доставки
+      const deliveryCost = (orderMode === 'pickup' || subtotal >= 1000 || subtotal === 0) ? 0 : 150;
+      const finalTotal = subtotal + deliveryCost;
+
+      // Обновляем бейджи в шапке и баннере
+      const badge = document.getElementById('header-cart-badge');
+      if (totalCount > 0) {
+        badge.textContent = totalCount;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      document.getElementById('header-cart-total').textContent = `${subtotal} ₽`;
+      document.getElementById('banner-cart-count').textContent = totalCount;
+      document.getElementById('cart-subtotal').textContent = `${subtotal} ₽`;
+      document.getElementById('cart-delivery-cost').textContent = deliveryCost === 0 ? 'Бесплатно' : `${deliveryCost} ₽`;
+      document.getElementById('cart-final-total').textContent = `${finalTotal} ₽`;
+    }
+
+    // Открытие / закрытие панели корзины
+    function toggleCart(open) {
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        drawer.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      } else {
+        drawer.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    // Мобильное меню
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+
+    // Всплывающее уведомление
+    function showToast(title, message) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-message').textContent = message;
+      box.classList.remove('hidden');
+      setTimeout(() => {
+        box.classList.add('hidden');
+      }, 5000);
+    }
+
+    // Отправка заказа из корзины в WhatsApp
+    function sendOrderToWhatsApp() {
+      const name = document.getElementById('order-name').value.trim();
+      const phone = document.getElementById('order-phone').value.trim();
+      const address = document.getElementById('order-address').value.trim();
+      const comment = document.getElementById('order-comment').value.trim();
+
+      if (!name || !phone) {
+        showToast('Заполните контакты', 'Пожалуйста, укажите ваше имя и номер телефона для подтверждения заказа.');
+        return;
+      }
+      if (orderMode === 'delivery' && !address) {
+        showToast('Укажите адрес', 'Введите улицу и номер дома в с. Зубутли-Миатли для доставки.');
+        return;
+      }
+
+      let lines = ['Здравствуйте! Новый заказ с сайта кофейни «Этнория»:', ''];
+      let subtotal = 0;
+
+      Object.entries(cart).forEach(([id, qty], idx) => {
+        const item = MENU_ITEMS.find(m => m.id === id);
+        if (item) {
+          subtotal += item.price * qty;
+          lines.push(`${idx + 1}. ${item.name} — ${qty} шт. (${item.price * qty} ₽)`);
+        }
+      });
+
+      const deliveryCost = (orderMode === 'pickup' || subtotal >= 1000) ? 0 : 150;
+      const finalTotal = subtotal + deliveryCost;
+
+      lines.push('');
+      lines.push(`Способ: ${orderMode === 'delivery' ? 'Доставка по с. Зубутли-Миатли' : 'Самовывоз (ул. Советская 3)'}`);
+      if (orderMode === 'delivery') {
+        lines.push(`Адрес: ${address}`);
+        lines.push(`Доставка: ${deliveryCost === 0 ? 'Бесплатно' : deliveryCost + ' ₽'}`);
+      }
+      lines.push(`Итого к оплате: ${finalTotal} ₽`);
+      lines.push(`Имя: ${name}`);
+      lines.push(`Телефон: ${phone}`);
+      if (comment) lines.push(`Комментарий: ${comment}`);
+
+      const text = encodeURIComponent(lines.join('\n'));
+      window.open(`https://wa.me/79285812706?text=${text}`, '_blank');
+      showToast('Заказ сформирован', 'Открываем WhatsApp для отправки заказа администратору кофейни.');
+    }
+
+    // Отправка заявки на бронирование кинозала / PS5
+    function submitBooking(e) {
+      e.preventDefault();
+      const format = document.getElementById('book-format').value;
+      const date = document.getElementById('book-date').value;
+      const time = document.getElementById('book-time').value;
+      const name = document.getElementById('book-name').value.trim();
+      const guests = document.getElementById('book-guests').value;
+      const phone = document.getElementById('book-phone').value.trim();
+
+      const msg = [
+        'Здравствуйте! Бронь в кофейне «Этнория»:',
+        `• Формат: ${format}`,
+        `• Дата и время: ${date} в ${time}`,
+        `• Гостей: ${guests}`,
+        `• Имя: ${name}`,
+        `• Телефон: ${phone}`
+      ].join('\n');
+
+      window.open(`https://wa.me/79285812706?text=${encodeURIComponent(msg)}`, '_blank');
+      showToast('Заявка на бронь готова', 'Перенаправляем в WhatsApp для подтверждения времени.');
+    }
+  </script>
+</body>
+</html>
